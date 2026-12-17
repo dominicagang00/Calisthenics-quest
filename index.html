@@ -7,11 +7,12 @@
 <meta name="theme-color" content="#101410">
 <meta name="description" content="Calisthenics Quest. Build strength, mobility, flexibility and body control.">
 <title>Calisthenics Quest</title>
+
 <style>
-:root {
-  --bg:#101410; --panel:#191f19; --panel2:#202820;
-  --green:#a5e66b; --green2:#6fb83f; --text:#f1f4ed;
-  --muted:#9ba697; --line:#303a30; --red:#ed8c7d;
+:root{
+--bg:#101410;--panel:#191f19;--panel2:#202820;
+--green:#a5e66b;--green2:#6fb83f;--text:#f1f4ed;
+--muted:#9ba697;--line:#303a30;--red:#ed8c7d
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
@@ -68,440 +69,778 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .notice{border-left:3px solid var(--green);padding:10px 12px;background:#1b251a;border-radius:0 10px 10px 0;color:#d6e5cc;font-size:13px;margin:12px 0}
 .toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:var(--green);color:#152010;padding:11px 16px;border-radius:12px;font-weight:700;z-index:20;display:none}
 .list-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.path-card{width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.path-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.path-card h3{color:var(--green)}
+.path-card:focus-visible,.btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.path-exercise{padding:13px 0;border-bottom:1px solid var(--line)}
+.path-exercise:last-child{border:0}
+.path-exercise strong{display:block;margin-bottom:4px}
+.path-check{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.path-check input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0}
+.back-btn{margin:0 0 18px}
 @media(min-width:650px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.app{padding-left:12px;padding-right:12px}.hero-stat{gap:15px}.nav button{font-size:9px;min-width:48px}}
 </style>
 </head>
+
 <body>
 <div class="toast" id="toast"></div>
 <div class="app">
+
 <header>
-  <div>
-    <div class="brand">CALISTHENICS <span>QUEST</span></div>
-    <div class="kicker">Strength • Mobility • Control</div>
-  </div>
-  <div class="tag">VERSION 1.0</div>
+<div>
+<div class="brand">CALISTHENICS <span>QUEST</span></div>
+<div class="kicker">Strength • Mobility • Control</div>
+</div>
+<div class="tag">VERSION 1.1</div>
 </header>
 
 <main>
+
 <section class="page active" id="dashboard">
-  <div class="hero">
-    <div class="kicker">Your training journey starts here</div>
-    <h1>Build strength.<br>Own your movement.</h1>
-    <p>Train with purpose. Progress at your own pace. Every rep is a step forward.</p>
-    <div class="hero-stat">
-      <div><strong id="dash-workouts">0</strong><small>Workouts done</small></div>
-      <div><strong id="dash-streak">0</strong><small>Day streak</small></div>
-      <div><strong id="dash-exercises">0</strong><small>Exercises logged</small></div>
-    </div>
-  </div>
-
-  <div class="section-head"><h2>Your overview</h2><span class="small muted" id="today-label"></span></div>
-  <div class="grid three">
-    <div class="card"><div class="stat" id="stat-workouts">0</div><div class="stat-label">Total workouts</div></div>
-    <div class="card"><div class="stat" id="stat-minutes">0</div><div class="stat-label">Minutes trained</div></div>
-    <div class="card"><div class="stat" id="stat-volume">0</div><div class="stat-label">Sets completed</div></div>
-  </div>
-
-  <div class="section-head"><h2>Training program</h2></div>
-  <div class="card">
-    <div class="tag">4 DAYS / WEEK</div>
-    <h3>Upper A • Lower A • Upper B • Lower B</h3>
-    <p>A balanced hybrid program using bodyweight and your kettlebells.</p>
-    <button class="btn full" onclick="go('workout')">Open workout program</button>
-  </div>
-  <<div class="section-head"><h2>Development paths</h2></div>
-<div class="grid">
-  <button class="card path-card" onclick="openPath('strength')">
-    <h3>💪 Strength</h3>
-    <p class="small">Build pushing, pulling and leg strength.</p>
-  </button>
-  <button class="card path-card" onclick="openPath('flexibility')">
-    <h3>🧘 Flexibility</h3>
-    <p class="small">Improve hamstrings, pancake and splits.</p>
-  </button>
-  <button class="card path-card" onclick="openPath('hip')">
-    <h3>🦵 Hip Mobility</h3>
-    <p class="small">Build comfortable, controlled hip movement.</p>
-  </button>
-  <button class="card path-card" onclick="openPath('control')">
-    <h3>🌀 Body Control</h3>
-    <p class="small">Work toward L-sits, handstands and balance.</p>
-  </button>
-  <button class="card path-card" onclick="openPath('shoulder')">
-    <h3>🏋️ Shoulder Mobility</h3>
-    <p class="small">Improve shoulder range and control.</p>
-  </button>
-  <button class="card path-card" onclick="openPath('daily')">
-    <h3>🚶 Daily Movement</h3>
-    <p class="small">Build daily movement and recovery habits.</p>
-  </button>
+<div class="hero">
+<div class="kicker">Your training journey starts here</div>
+<h1>Build strength.<br>Own your movement.</h1>
+<p>Train with purpose. Progress at your own pace. Every rep is a step forward.</p>
+<div class="hero-stat">
+<div><strong id="dash-workouts">0</strong><small>Workouts done</small></div>
+<div><strong id="dash-streak">0</strong><small>Day streak</small></div>
+<div><strong id="dash-exercises">0</strong><small>Exercises logged</small></div>
 </div>
-<div class="notice">Your starting level is not a limitation. Choose a variation you can perform with control, then progress gradually.</div>
+</div>
+
+<div class="section-head"><h2>Your overview</h2><span class="small muted" id="today-label"></span></div>
+<div class="grid three">
+<div class="card"><div class="stat" id="stat-workouts">0</div><div class="stat-label">Total workouts</div></div>
+<div class="card"><div class="stat" id="stat-minutes">0</div><div class="stat-label">Minutes trained</div></div>
+<div class="card"><div class="stat" id="stat-volume">0</div><div class="stat-label">Sets completed</div></div>
+</div>
+
+<div class="section-head"><h2>Training program</h2></div>
+<div class="card">
+<div class="tag">4 DAYS / WEEK</div>
+<h3>Upper A • Lower A • Upper B • Lower B</h3>
+<p>A balanced hybrid program using bodyweight and your kettlebells.</p>
+<button class="btn full" onclick="go('workout')">Open workout program</button>
+</div>
+
+<div class="section-head"><h2>Development paths</h2><span class="small muted">6 paths</span></div>
+<div class="grid" id="path-dashboard"></div>
+<div class="notice">Start at your current ability. Build control first, then gradually increase difficulty.</div>
+</section>
+
+<section class="page" id="development">
+<button class="btn secondary back-btn" onclick="go('dashboard')">← Back to Dashboard</button>
+<div id="path-detail"></div>
+</section>
 
 <section class="page" id="workout">
-  <div class="kicker">Training center</div>
-  <h1>Workout program</h1>
-  <p>Choose a training day, complete your exercises, then save your session.</p>
-  <div id="day-list" style="margin-top:18px"></div>
-  <div id="workout-detail"></div>
+<div class="kicker">Training center</div>
+<h1>Workout program</h1>
+<p>Choose a training day, complete your exercises, then save your session.</p>
+<div id="day-list" style="margin-top:18px"></div>
+<div id="workout-detail"></div>
 </section>
 
 <section class="page" id="library">
-  <div class="kicker">Movement database</div>
-  <h1>Exercise library</h1>
-  <p>Explore movements and learn how to scale them to your current ability.</p>
-  <div class="field">
-    <input id="exercise-search" type="search" placeholder="Search exercises..." oninput="renderLibrary()" style="width:100%">
-  </div>
-  <div id="library-list"></div>
+<div class="kicker">Movement database</div>
+<h1>Exercise library</h1>
+<p>Explore movements and learn how to scale them to your current ability.</p>
+<div class="field">
+<input id="exercise-search" type="search" placeholder="Search exercises..." oninput="renderLibrary()" style="width:100%">
+</div>
+<div id="library-list"></div>
 </section>
 
 <section class="page" id="mobility">
-  <div class="kicker">Move better</div>
-  <h1>Mobility & flexibility</h1>
-  <p>Short, consistent sessions help build comfortable movement over time.</p>
-  <div class="card">
-    <div class="tag">DAILY ROUTINE • 10–15 MIN</div>
-    <h3>Daily movement reset</h3>
-    <div id="daily-routine"></div>
-    <button class="btn full" onclick="completeRoutine('daily')">Mark daily routine complete</button>
-  </div>
-  <div class="card">
-    <div class="tag">2–3 TIMES PER WEEK</div>
-    <h3>Flexibility session</h3>
-    <div id="flex-routine"></div>
-    <button class="btn full" onclick="completeRoutine('flex')">Mark flexibility session complete</button>
-  </div>
-  <div class="card">
-    <div class="tag">SKILL PRACTICE</div>
-    <h3>Body control foundations</h3>
-    <ul class="small muted">
-      <li>Hollow body hold: 3 × 15–20 seconds</li>
-      <li>Dead bug: 2 × 8 per side</li>
-      <li>Bear hold: 3 × 15–20 seconds</li>
-      <li>Wall-supported handstand preparation: 3 easy sets</li>
-    </ul>
-    <p class="small">Use a safe setup and stop if you feel pain or dizziness.</p>
-  </div>
+<div class="kicker">Move better</div>
+<h1>Mobility & flexibility</h1>
+<p>Short, consistent sessions help build comfortable movement over time.</p>
+<div class="card">
+<div class="tag">DAILY ROUTINE • 10–15 MIN</div>
+<h3>Daily movement reset</h3>
+<div id="daily-routine"></div>
+<button class="btn full" onclick="completeRoutine('daily')">Mark daily routine complete</button>
+</div>
+<div class="card">
+<div class="tag">2–3 TIMES PER WEEK</div>
+<h3>Flexibility session</h3>
+<div id="flex-routine"></div>
+<button class="btn full" onclick="completeRoutine('flex')">Mark flexibility session complete</button>
+</div>
+<div class="card">
+<div class="tag">SKILL PRACTICE</div>
+<h3>Body control foundations</h3>
+<ul class="small muted">
+<li>Hollow body hold: 3 × 15–20 seconds</li>
+<li>Dead bug: 2 × 8 per side</li>
+<li>Bear hold: 3 × 15–20 seconds</li>
+<li>Wall-supported handstand preparation: 3 easy sets</li>
+</ul>
+<p class="small">Use a safe setup and stop if you feel pain or dizziness.</p>
+</div>
 </section>
 
 <section class="page" id="progress">
-  <div class="kicker">Your history</div>
-  <h1>Progress tracker</h1>
-  <p>Your completed sessions and exercise records are saved on this device.</p>
-  <div class="grid">
-    <div class="card"><div class="stat" id="progress-total">0</div><div class="stat-label">Sessions completed</div></div>
-    <div class="card"><div class="stat" id="progress-sets">0</div><div class="stat-label">Total sets logged</div></div>
-  </div>
-  <div class="section-head"><h2>Workout history</h2></div>
-  <div id="history-list"></div>
-  <div class="section-head"><h2>Personal records</h2></div>
-  <div id="records-list"></div>
+<div class="kicker">Your history</div>
+<h1>Progress tracker</h1>
+<p>Your completed sessions and exercise records are saved on this device.</p>
+<div class="grid">
+<div class="card"><div class="stat" id="progress-total">0</div><div class="stat-label">Sessions completed</div></div>
+<div class="card"><div class="stat" id="progress-sets">0</div><div class="stat-label">Total sets logged</div></div>
+</div>
+<div class="section-head"><h2>Development progress</h2></div>
+<div id="path-progress-list"></div>
+<div class="section-head"><h2>Workout history</h2></div>
+<div id="history-list"></div>
+<div class="section-head"><h2>Personal records</h2></div>
+<div id="records-list"></div>
 </section>
 
 <section class="page" id="settings">
-  <div class="kicker">Personal setup</div>
-  <h1>Profile & settings</h1>
-  <div class="card">
-    <h3>Your training profile</h3>
-    <div class="field"><label>Display name</label><input id="profile-name" placeholder="Your name"></div>
-    <div class="field"><label>Current level</label>
-      <select id="profile-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
-    </div>
-    <div class="field"><label>Workout duration</label>
-      <select id="profile-duration"><option>30 minutes</option><option>45 minutes</option><option>60 minutes</option><option>75 minutes</option></select>
-    </div>
-    <div class="field"><label>Pull-up level</label>
-      <select id="profile-pullup"><option value="0">0 strict pull-ups</option><option value="1">1–3 strict pull-ups</option><option value="2">4–7 strict pull-ups</option><option value="3">8+ strict pull-ups</option></select>
-    </div>
-    <button class="btn full" onclick="saveProfile()">Save profile</button>
-  </div>
-  <div class="card">
-    <h3>Data backup</h3>
-    <p class="small">Your information is stored locally in this browser. Export a backup before clearing browser data or changing devices.</p>
-    <button class="btn full" onclick="exportData()">Export backup</button>
-    <hr>
-    <label class="small muted">Restore from backup file</label>
-    <input type="file" id="import-file" accept=".json,application/json" style="display:block;margin:10px 0;width:100%">
-    <button class="btn secondary full" onclick="importData()">Import backup</button>
-  </div>
-  <div class="card">
-    <h3>About Calisthenics Quest</h3>
-    <p class="small">Version 1.0 • Personal training tracker • Offline-ready foundation</p>
-    <p class="small">No account required. No paid services. Data stays in your browser unless you export it.</p>
-  </div>
+<div class="kicker">Personal setup</div>
+<h1>Profile & settings</h1>
+<div class="card">
+<h3>Your training profile</h3>
+<div class="field"><label>Display name</label><input id="profile-name" placeholder="Your name"></div>
+<div class="field"><label>Current level</label>
+<select id="profile-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+</div>
+<div class="field"><label>Workout duration</label>
+<select id="profile-duration"><option>30 minutes</option><option>45 minutes</option><option>60 minutes</option><option>75 minutes</option></select>
+</div>
+<div class="field"><label>Pull-up level</label>
+<select id="profile-pullup"><option value="0">0 strict pull-ups</option><option value="1">1–3 strict pull-ups</option><option value="2">4–7 strict pull-ups</option><option value="3">8+ strict pull-ups</option></select>
+</div>
+<button class="btn full" onclick="saveProfile()">Save profile</button>
+</div>
+<div class="card">
+<h3>Data backup</h3>
+<p class="small">Your information is stored locally in this browser. Export a backup before clearing browser data or changing devices.</p>
+<button class="btn full" onclick="exportData()">Export backup</button>
+<hr>
+<label class="small muted">Restore from backup file</label>
+<input type="file" id="import-file" accept=".json,application/json" style="display:block;margin:10px 0;width:100%">
+<button class="btn secondary full" onclick="importData()">Import backup</button>
+</div>
+<div class="card">
+<h3>About Calisthenics Quest</h3>
+<p class="small">Version 1.1 • Personal training and progression tracker</p>
+<p class="small">No account required. No paid services. Data stays in your browser unless you export it.</p>
+</div>
 </section>
+
 </main>
 </div>
 
 <nav class="nav">
- <div class="nav-inner">
-  <button class="active" data-page="dashboard" onclick="go('dashboard')"><span>⌂</span>Home</button>
-  <button data-page="workout" onclick="go('workout')"><span>⚡</span>Workout</button>
-  <button data-page="library" onclick="go('library')"><span>▤</span>Library</button>
-  <button data-page="mobility" onclick="go('mobility')"><span>◉</span>Mobility</button>
-  <button data-page="progress" onclick="go('progress')"><span>↗</span>Progress</button>
-  <button data-page="settings" onclick="go('settings')"><span>⚙</span>Profile</button>
- </div>
+<div class="nav-inner">
+<button class="active" data-page="dashboard" onclick="go('dashboard')"><span>⌂</span>Home</button>
+<button data-page="workout" onclick="go('workout')"><span>⚡</span>Workout</button>
+<button data-page="library" onclick="go('library')"><span>▤</span>Library</button>
+<button data-page="mobility" onclick="go('mobility')"><span>◉</span>Mobility</button>
+<button data-page="progress" onclick="go('progress')"><span>↗</span>Progress</button>
+<button data-page="settings" onclick="go('settings')"><span>⚙</span>Profile</button>
+</div>
 </nav>
 
 <script>
 "use strict";
 
-/* ==========================================
-   CALISTHENICS QUEST 1.0
-   Local-first training and progress tracker
-========================================== */
-
 const STORAGE_KEY = "calisthenicsQuestV1";
 
 const PROGRAM = [
- {id:"upperA",name:"Upper A",focus:"Push + Pull foundations",exercises:[
-  ["Incline push-up","Chest / triceps","3","8–12","Use a wall, table or sturdy elevated surface. Lower the incline as you get stronger.","Knee push-up or wall push-up"],
-  ["Single-arm kettlebell row","Back / biceps","3","10–12 each","Use a stable stance and pull your elbow toward your hip.","Two-arm bent-over row"],
-  ["Pike push-up","Shoulders","2","6–10","Keep hips high. Reduce the range if needed.","Incline shoulder push-up"],
-  ["Kettlebell floor press","Chest / triceps","3","10–12","Keep wrists stacked and lower with control.","Push-up variation"],
-  ["Prone Y-T-W raise","Upper back","2","8 each position","Move slowly without shrugging excessively.","Prone shoulder squeeze"]
- ]},
- {id:"lowerA",name:"Lower A",focus:"Squat + hinge",exercises:[
-  ["Bodyweight squat","Quads / glutes","3","10–15","Use a comfortable depth and keep your whole foot grounded.","Box squat"],
-  ["Kettlebell deadlift","Hamstrings / glutes","3","10–12","Hinge at the hips, brace your core and keep the weight close.","Bodyweight hip hinge"],
-  ["Reverse lunge","Quads / glutes","2","8–10 each","Step back under control. Use support if balance is difficult.","Supported split squat"],
-  ["Glute bridge","Glutes","3","12–15","Squeeze at the top without over-arching your lower back.","Short-range glute bridge"],
-  ["Standing calf raise","Calves","3","12–20","Pause briefly at the top and lower slowly.","Supported calf raise"]
- ]},
- {id:"upperB",name:"Upper B",focus:"Upper-body strength + control",exercises:[
-  ["Knee push-up","Chest / triceps","3","8–12","Keep a straight line from knees to head. Lower with control.","Wall push-up"],
-  ["Bent-over kettlebell row","Back / biceps","3","10–12","Hinge, brace and row without swinging.","Single-arm supported row"],
-  ["Kettlebell overhead press","Shoulders","2","8–10 each","Only use a pain-free range and keep ribs controlled.","Pike lean or light press"],
-  ["Kettlebell curl","Biceps","2","10–12","Keep elbows close to your sides.","Isometric towel curl"],
-  ["Dead bug","Core","3","8 each","Keep your lower back gently connected to the floor.","Heel tap"]
- ]},
- {id:"lowerB",name:"Lower B",focus:"Single-leg + posterior chain",exercises:[
-  ["Split squat","Quads / glutes","3","8–10 each","Use support and a comfortable depth.","Supported split squat"],
-  ["Kettlebell Romanian deadlift","Hamstrings / glutes","3","10–12","Push hips back with a soft knee bend and neutral spine.","Bodyweight hip hinge"],
-  ["Step-up","Quads / glutes","2","8 each","Use a stable low step and avoid pushing off the back foot.","Supported reverse lunge"],
-  ["Single-leg glute bridge","Glutes","2","8–10 each","Keep hips level. Use a two-leg version if needed.","Glute bridge"],
-  ["Side plank","Core","2","15–30 sec each","Keep your body in a straight line.","Knee side plank"]
- ]}
+{id:"upperA",name:"Upper A",focus:"Push + Pull foundations",exercises:[
+["Incline push-up","Chest / triceps","3","8–12","Use a wall, table or sturdy elevated surface. Lower the incline as you get stronger.","Knee push-up or wall push-up"],
+["Single-arm kettlebell row","Back / biceps","3","10–12 each","Use a stable stance and pull your elbow toward your hip.","Two-arm bent-over row"],
+["Pike push-up","Shoulders","2","6–10","Keep hips high. Reduce the range if needed.","Incline shoulder push-up"],
+["Kettlebell floor press","Chest / triceps","3","10–12","Keep wrists stacked and lower with control.","Push-up variation"],
+["Prone Y-T-W raise","Upper back","2","8 each position","Move slowly without shrugging excessively.","Prone shoulder squeeze"]
+]},
+{id:"lowerA",name:"Lower A",focus:"Squat + hinge",exercises:[
+["Bodyweight squat","Quads / glutes","3","10–15","Use a comfortable depth and keep your whole foot grounded.","Box squat"],
+["Kettlebell deadlift","Hamstrings / glutes","3","10–12","Hinge at the hips, brace your core and keep the weight close.","Bodyweight hip hinge"],
+["Reverse lunge","Quads / glutes","2","8–10 each","Step back under control. Use support if balance is difficult.","Supported split squat"],
+["Glute bridge","Glutes","3","12–15","Squeeze at the top without over-arching your lower back.","Short-range glute bridge"],
+["Standing calf raise","Calves","3","12–20","Pause briefly at the top and lower slowly.","Supported calf raise"]
+]},
+{id:"upperB",name:"Upper B",focus:"Upper-body strength + control",exercises:[
+["Knee push-up","Chest / triceps","3","8–12","Keep a straight line from knees to head. Lower with control.","Wall push-up"],
+["Bent-over kettlebell row","Back / biceps","3","10–12","Hinge, brace and row without swinging.","Single-arm supported row"],
+["Kettlebell overhead press","Shoulders","2","8–10 each","Only use a pain-free range and keep ribs controlled.","Pike lean or light press"],
+["Kettlebell curl","Biceps","2","10–12","Keep elbows close to your sides.","Isometric towel curl"],
+["Dead bug","Core","3","8 each","Keep your lower back gently connected to the floor.","Heel tap"]
+]},
+{id:"lowerB",name:"Lower B",focus:"Single-leg + posterior chain",exercises:[
+["Split squat","Quads / glutes","3","8–10 each","Use support and a comfortable depth.","Supported split squat"],
+["Kettlebell Romanian deadlift","Hamstrings / glutes","3","10–12","Push hips back with a soft knee bend and neutral spine.","Bodyweight hip hinge"],
+["Step-up","Quads / glutes","2","8 each","Use a stable low step and avoid pushing off the back foot.","Supported reverse lunge"],
+["Single-leg glute bridge","Glutes","2","8–10 each","Keep hips level. Use a two-leg version if needed.","Glute bridge"],
+["Side plank","Core","2","15–30 sec each","Keep your body in a straight line.","Knee side plank"]
+]}
 ];
 
-const LIBRARY = PROGRAM.flatMap(day => day.exercises.map(e => ({
- name:e[0],area:e[1],sets:e[2],reps:e[3],guide:e[4],alternative:e[5],day:day.name
+const LIBRARY = PROGRAM.flatMap(day=>day.exercises.map(e=>({
+name:e[0],area:e[1],sets:e[2],reps:e[3],guide:e[4],alternative:e[5],day:day.name
 }))).concat([
- {name:"Dead hang",area:"Grip / shoulders",sets:"3",reps:"10–30 sec",guide:"Hang only if you have a secure pull-up bar and comfortable shoulders.",alternative:"Kettlebell suitcase hold"},
- {name:"Scapular pull-up",area:"Back / shoulder control",sets:"3",reps:"5–8",guide:"Keep elbows straight and gently move shoulder blades down and up.",alternative:"Prone scapular retraction"},
- {name:"Assisted pull-up",area:"Back / biceps",sets:"3",reps:"5–8",guide:"Use a safe assistance method and controlled movement.",alternative:"Single-arm kettlebell row"},
- {name:"Pull-up negative",area:"Back / biceps",sets:"3",reps:"2–4",guide:"Start at the top using a safe step and lower slowly. Do not jump to the bar.",alternative:"Kettlebell row"},
- {name:"Hollow body hold",area:"Core / body control",sets:"3",reps:"15–20 sec",guide:"Keep your lower back gently pressed into the floor.",alternative:"Tuck hollow hold"},
- {name:"Bear hold",area:"Core / coordination",sets:"3",reps:"15–20 sec",guide:"Hands under shoulders, knees hovering slightly above the floor.",alternative:"Quadruped hold"}
+{name:"Dead hang",area:"Grip / shoulders",sets:"3",reps:"10–30 sec",guide:"Hang only if you have a secure pull-up bar and comfortable shoulders.",alternative:"Kettlebell suitcase hold"},
+{name:"Scapular pull-up",area:"Back / shoulder control",sets:"3",reps:"5–8",guide:"Keep elbows straight and gently move shoulder blades down and up.",alternative:"Prone scapular retraction"},
+{name:"Assisted pull-up",area:"Back / biceps",sets:"3",reps:"5–8",guide:"Use a safe assistance method and controlled movement.",alternative:"Single-arm kettlebell row"},
+{name:"Pull-up negative",area:"Back / biceps",sets:"3",reps:"2–4",guide:"Start at the top using a safe step and lower slowly. Do not jump to the bar.",alternative:"Kettlebell row"},
+{name:"Hollow body hold",area:"Core / body control",sets:"3",reps:"15–20 sec",guide:"Keep your lower back gently pressed into the floor.",alternative:"Tuck hollow hold"},
+{name:"Bear hold",area:"Core / coordination",sets:"3",reps:"15–20 sec",guide:"Hands under shoulders, knees hovering slightly above the floor.",alternative:"Quadruped hold"}
 ]);
 
-const DAILY = [
- ["Ankle rocks","1 min","Gently move the knee forward over the toes."],
- ["Cat-cow","1 min","Move through the spine without forcing the range."],
- ["World's greatest stretch","2 min","Alternate sides with comfortable control."],
- ["Shoulder circles","1 min","Use slow, controlled circles."],
- ["90/90 hip switches","2 min","Move between sides without forcing your hips."],
- ["Wrist circles and rocks","1 min","Keep pressure light and pain-free."],
- ["Easy walk or marching","3–5 min","Finish with relaxed movement."]
+const DAILY=[
+["Ankle rocks","1 min","Gently move the knee forward over the toes."],
+["Cat-cow","1 min","Move through the spine without forcing the range."],
+["World's greatest stretch","2 min","Alternate sides with comfortable control."],
+["Shoulder circles","1 min","Use slow, controlled circles."],
+["90/90 hip switches","2 min","Move between sides without forcing your hips."],
+["Wrist circles and rocks","1 min","Keep pressure light and pain-free."],
+["Easy walk or marching","3–5 min","Finish with relaxed movement."]
 ];
-const FLEX = [
- ["Hamstring stretch","2 × 30 sec each","Keep the back comfortable. Avoid bouncing."],
- ["Half-kneeling hip flexor stretch","2 × 30 sec each","Gently tuck the pelvis and squeeze the back-leg glute."],
- ["Butterfly stretch","2 × 30 sec","Let the knees relax. Do not push them down."],
- ["Pancake lean","2 × 20–30 sec","Hinge from the hips with a long spine."],
- ["Frog stretch","2 × 20–30 sec","Use a comfortable knee width and support as needed."]
+
+const FLEX=[
+["Hamstring stretch","2 × 30 sec each","Keep the back comfortable. Avoid bouncing."],
+["Half-kneeling hip flexor stretch","2 × 30 sec each","Gently tuck the pelvis and squeeze the back-leg glute."],
+["Butterfly stretch","2 × 30 sec","Let the knees relax. Do not push them down."],
+["Pancake lean","2 × 20–30 sec","Hinge from the hips with a long spine."],
+["Frog stretch","2 × 20–30 sec","Use a comfortable knee width and support as needed."]
 ];
+
+/* DEVELOPMENT PATH CONTENT */
+
+const PATHS={
+strength:{
+title:"Strength",icon:"💪",subtitle:"Build pushing, pulling and leg strength.",
+goal:"Develop full-body strength with controlled bodyweight movements and your available kettlebells.",
+frequency:"2–3 focused sessions per week, alongside your workout program.",
+exercises:[
+["Incline push-up","3 × 8–12","Use a wall or sturdy elevated surface. Lower the incline gradually.","Wall push-up"],
+["Kettlebell row","3 × 10–12 each","Pull your elbow toward your hip without twisting your body.","Light kettlebell row"],
+["Bodyweight squat","3 × 10–15","Keep your whole foot grounded and use a comfortable depth.","Supported squat"],
+["Kettlebell deadlift","3 × 10–12","Brace your core and hinge at the hips.","Bodyweight hip hinge"],
+["Knee push-up","2 × 6–10","Maintain a straight line from knees to head.","Wall push-up"]
+],
+milestones:[
+"Complete 3 sets of 10 controlled incline push-ups.",
+"Complete 3 sets of 12 controlled kettlebell rows per side.",
+"Complete 3 sets of 15 bodyweight squats with consistent form."
+],
+note:"For pulling strength, kettlebell rows build useful back strength but do not fully replace vertical pulling. When a secure bar is available, add assisted pull-up practice."
+},
+flexibility:{
+title:"Flexibility",icon:"🧘",subtitle:"Improve hamstrings, pancake and splits.",
+goal:"Gradually increase comfortable range of motion without forcing stretches.",
+frequency:"2–3 sessions per week.",
+exercises:[
+["Hamstring stretch","2 × 30 sec each","Keep your spine comfortable and breathe normally.","Bent-knee hamstring stretch"],
+["Pancake lean","2 × 20–30 sec","Hinge from the hips with a long spine.","Seated upright hinge"],
+["Butterfly stretch","2 × 30 sec","Relax the knees without pushing them down.","Supported butterfly"],
+["Half-kneeling hip flexor stretch","2 × 30 sec each","Gently tuck the pelvis and squeeze the back-leg glute.","Short-range kneeling stretch"],
+["Frog stretch","2 × 20 sec","Use a comfortable knee width and support as needed.","Wide-knee rock back"]
+],
+milestones:[
+"Hold a comfortable hamstring stretch for 30 seconds per side.",
+"Maintain a controlled pancake hinge for 30 seconds.",
+"Complete your flexibility routine 2 times per week for 3 weeks."
+],
+note:"Mild stretching tension is okay. Sharp pain, numbness or joint pain is not. Progress gradually."
+},
+hip:{
+title:"Hip Mobility",icon:"🦵",subtitle:"Build comfortable, controlled hip movement.",
+goal:"Improve hip rotation, flexion and extension for better squats, lunges and daily movement.",
+frequency:"10–15 minutes, 3–5 days per week.",
+exercises:[
+["90/90 hip switches","2 × 8","Move between sides slowly without forcing the knees.","Supported 90/90"],
+["Hip circles","2 × 5 each","Move the hip through a comfortable controlled circle.","Standing hip circles"],
+["Adductor rock-back","2 × 10","Keep your spine neutral as you move backward.","Short-range rock-back"],
+["Half-kneeling hip flexor stretch","2 × 30 sec each","Keep your ribs stacked and gently tuck the pelvis.","Supported kneeling stretch"],
+["Deep squat hold","2 × 20 sec","Hold a comfortable squat depth using support if needed.","Supported squat hold"]
+],
+milestones:[
+"Complete 8 controlled 90/90 switches.",
+"Complete 10 controlled adductor rock-backs.",
+"Hold a comfortable supported deep squat for 30 seconds."
+],
+note:"Do not force hip rotation or push through pinching sensations. Use a smaller range if needed."
+},
+shoulder:{
+title:"Shoulder Mobility",icon:"🏋️",subtitle:"Improve shoulder range and control.",
+goal:"Build comfortable overhead movement, shoulder blade control and wrist preparation.",
+frequency:"10 minutes, 3–4 days per week.",
+exercises:[
+["Shoulder circles","2 × 10","Move slowly through a comfortable range.","Small shoulder circles"],
+["Wall slides","2 × 10","Keep ribs controlled and slide arms upward without forcing.","Short-range wall slides"],
+["Prone Y-T-W raise","2 × 8 each","Lift gently without shrugging excessively.","Prone shoulder squeeze"],
+["Scapular push-up","2 × 10","Keep elbows straight while moving the shoulder blades.","Wall scapular push-up"],
+["Wrist rocks","2 × 10","Use light pressure and comfortable wrist extension.","Wrist circles"]
+],
+milestones:[
+"Complete 10 controlled wall slides.",
+"Complete 10 controlled scapular push-ups.",
+"Complete the full shoulder routine without discomfort."
+],
+note:"Never force overhead range or hang from an unstable bar. Stop if you feel sharp pain or unusual discomfort."
+},
+control:{
+title:"Body Control",icon:"🌀",subtitle:"Work toward L-sits, handstands and balance.",
+goal:"Build core tension, coordination, balance and body awareness.",
+frequency:"2–3 short skill sessions per week.",
+exercises:[
+["Dead bug","2 × 8 each","Keep your lower back gently connected to the floor.","Heel taps"],
+["Hollow body hold","3 × 15 sec","Keep your ribs down and lower back supported.","Tuck hollow hold"],
+["Bear hold","3 × 15 sec","Keep knees hovering slightly and maintain steady breathing.","Quadruped hold"],
+["Pike hold","3 × 15 sec","Keep hands grounded and hips elevated.","Incline pike hold"],
+["Seated knee tuck","3 × 8","Support yourself with hands and lift knees under control.","Supported seated knee lift"]
+],
+milestones:[
+"Hold a tuck hollow position for 20 seconds.",
+"Hold a bear position for 20 seconds.",
+"Complete 3 controlled sets of seated knee tucks."
+],
+note:"Handstand practice should only be done with a safe, clear wall setup and controlled preparation. Do not attempt unsupported inversions as a beginner."
+},
+daily:{
+title:"Daily Movement & Recovery",icon:"🚶",subtitle:"Build daily movement and recovery habits.",
+goal:"Reduce long periods of inactivity and maintain comfortable everyday movement.",
+frequency:"10–15 minutes daily, adjusted to your recovery.",
+exercises:[
+["Easy walk or marching","3–5 min","Move at a relaxed pace.","Gentle standing movement"],
+["Cat-cow","1 × 10","Move smoothly through the spine.","Small-range spine movement"],
+["Ankle rocks","1 × 10 each","Move the knee forward over the toes comfortably.","Seated ankle movement"],
+["Wrist circles","1 × 10 each","Use gentle, controlled circles.","Open and close hands"],
+["Shoulder circles","1 × 10","Move slowly without forcing the range.","Small shoulder circles"],
+["90/90 hip switches","1 × 8","Move between sides with control.","Supported hip movement"]
+],
+milestones:[
+"Complete a 10-minute movement reset.",
+"Complete movement breaks on 5 days in one week.",
+"Maintain a consistent daily movement routine for 2 weeks."
+],
+note:"Recovery should feel restorative, not exhausting. On tired days, reduce the duration and intensity."
+}
+};
 
 function defaultData(){
- return {profile:{name:"",level:"Beginner",duration:"45 minutes",pullup:"0"},
- sessions:[],routineDates:{daily:[],flex:[]},records:{}};
+return{
+profile:{name:"",level:"Beginner",duration:"45 minutes",pullup:"0"},
+sessions:[],
+routineDates:{daily:[],flex:[]},
+records:{},
+pathProgress:{}
+};
 }
-let data = loadData();
-let selectedDay = "upperA";
 
 function loadData(){
- try{
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(saved && saved.profile && Array.isArray(saved.sessions)) return saved;
- }catch(e){}
- return defaultData();
+try{
+const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+if(saved&&saved.profile&&Array.isArray(saved.sessions)){
+return{
+...defaultData(),
+...saved,
+profile:{...defaultData().profile,...(saved.profile||{})},
+routineDates:{...defaultData().routineDates,...(saved.routineDates||{})},
+records:saved.records||{},
+pathProgress:saved.pathProgress||{}
+};
 }
+}catch(e){}
+return defaultData();
+}
+
+let data=loadData();
+let selectedDay="upperA";
+let selectedPath="strength";
+
 function saveData(){
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}
- catch(e){notify("Could not save. Export your backup and check browser storage.");}
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}catch(e){
+notify("Could not save. Export your backup and check browser storage.");
 }
+}
+
 function notify(message){
- const el=document.getElementById("toast");
- el.textContent=message;el.style.display="block";
- clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.style.display="none",2300);
+const el=document.getElementById("toast");
+el.textContent=message;
+el.style.display="block";
+clearTimeout(notify.timer);
+notify.timer=setTimeout(()=>el.style.display="none",2300);
 }
+
+function dateKey(date=new Date()){
+const y=date.getFullYear();
+const m=String(date.getMonth()+1).padStart(2,"0");
+const d=String(date.getDate()).padStart(2,"0");
+return `${y}-${m}-${d}`;
+}
+
 function go(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- if(page==="dashboard")renderDashboard();
- if(page==="workout")renderWorkout();
- if(page==="library")renderLibrary();
- if(page==="mobility")renderRoutines();
- if(page==="progress")renderProgress();
- if(page==="settings")loadProfile();
- window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+if(page==="dashboard")renderDashboard();
+if(page==="workout")renderWorkout();
+if(page==="library")renderLibrary();
+if(page==="mobility")renderRoutines();
+if(page==="progress")renderProgress();
+if(page==="settings")loadProfile();
+window.scrollTo({top:0,behavior:"smooth"});
 }
-function dateKey(date=new Date()){return date.toISOString().slice(0,10);}
+
+/* DEVELOPMENT PATH FUNCTIONS */
+
+function getPathProgress(id){
+if(!data.pathProgress[id]){
+data.pathProgress[id]={
+level:"Not assessed",
+completedMilestones:[],
+sessions:0,
+lastCompleted:null
+};
+}
+return data.pathProgress[id];
+}
+
+function openPath(id){
+if(!PATHS[id])return;
+selectedPath=id;
+renderPath();
+go("development");
+}
+
+function renderPath(){
+const path=PATHS[selectedPath];
+const progress=getPathProgress(selectedPath);
+const completed=progress.completedMilestones.length;
+const total=path.milestones.length;
+const percent=Math.round(completed/total*100);
+
+document.getElementById("path-detail").innerHTML=`
+<div class="kicker">Development path</div>
+<h1>${path.icon} ${path.title}</h1>
+<p>${path.subtitle}</p>
+
+<div class="card">
+<div class="tag">YOUR OBJECTIVE</div>
+<p>${path.goal}</p>
+<div class="grid">
+<div><div class="stat">${progress.sessions}</div><div class="stat-label">Sessions completed</div></div>
+<div><div class="stat">${completed}/${total}</div><div class="stat-label">Milestones reached</div></div>
+</div>
+<div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+<div class="small muted">${percent}% milestone completion</div>
+</div>
+
+<div class="card">
+<h3>Your starting assessment</h3>
+<p class="small">Choose the level that best describes your current ability. You can change this anytime.</p>
+<div class="field">
+<select id="path-level" style="width:100%">
+<option ${progress.level==="Not assessed"?"selected":""}>Not assessed</option>
+<option ${progress.level==="Starting"?"selected":""}>Starting</option>
+<option ${progress.level==="Building"?"selected":""}>Building</option>
+<option ${progress.level==="Consistent"?"selected":""}>Consistent</option>
+</select>
+</div>
+<button class="btn full" style="margin-top:12px" onclick="savePathLevel()">Save assessment</button>
+</div>
+
+<div class="card">
+<div class="tag">RECOMMENDED FREQUENCY</div>
+<h3>${path.frequency}</h3>
+<p class="small">${path.note}</p>
+</div>
+
+<div class="section-head"><h2>Exercise routine</h2></div>
+<div class="card">
+${path.exercises.map((e,i)=>`
+<div class="path-exercise">
+<strong>${i+1}. ${e[0]}</strong>
+<span class="tag">${e[1]}</span>
+<p class="small">${e[2]}</p>
+<p class="small"><strong>Alternative:</strong> ${e[3]}</p>
+</div>`).join("")}
+</div>
+
+<div class="section-head"><h2>Progression milestones</h2></div>
+<div class="card">
+<p class="small">Check a milestone when you can complete it consistently with good control. There is no need to rush.</p>
+${path.milestones.map((m,i)=>`
+<label class="path-check">
+<input type="checkbox" ${progress.completedMilestones.includes(i)?"checked":""} onchange="toggleMilestone(${i},this.checked)">
+<span>${m}</span>
+</label>`).join("")}
+<div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+<p class="small muted">${completed} of ${total} milestones completed</p>
+</div>
+
+<div class="card">
+<div class="tag">SESSION TRACKER</div>
+<h3>Finished a practice session?</h3>
+<p class="small">Log a session after completing the routine or skill practice. Your progress is saved on this device.</p>
+<button class="btn full" onclick="completePathSession()">Complete a session</button>
+${progress.lastCompleted?`<p class="small muted">Last completed: ${progress.lastCompleted}</p>`:""}
+</div>
+`;
+
+}
+
+function savePathLevel(){
+const progress=getPathProgress(selectedPath);
+progress.level=document.getElementById("path-level").value;
+saveData();
+notify("Assessment saved!");
+renderPath();
+}
+
+function toggleMilestone(index,checked){
+const progress=getPathProgress(selectedPath);
+if(checked){
+if(!progress.completedMilestones.includes(index))progress.completedMilestones.push(index);
+}else{
+progress.completedMilestones=progress.completedMilestones.filter(i=>i!==index);
+}
+saveData();
+renderPath();
+}
+
+function completePathSession(){
+const progress=getPathProgress(selectedPath);
+progress.sessions++;
+progress.lastCompleted=dateKey();
+saveData();
+notify("Development session saved!");
+renderPath();
+renderDashboard();
+}
+
+/* DASHBOARD */
+
 function renderDashboard(){
- const count=data.sessions.length;
- const sets=data.sessions.reduce((n,s)=>n+(s.exercises||[]).reduce((m,e)=>m+(Number(e.sets)||0),0),0);
- const minutes=data.sessions.reduce((n,s)=>n+(Number(s.minutes)||0),0);
- const exerciseCount=data.sessions.reduce((n,s)=>n+(s.exercises||[]).length,0);
- const days=[...new Set(data.sessions.map(s=>s.date))].sort().reverse();
- let streak=0;
- if(days.length){
-  let check=new Date();check.setHours(0,0,0,0);
-  if(days[0]!==dateKey(check)){check.setDate(check.getDate()-1);}
-  for(const d of days){
-   if(d===dateKey(check)){streak++;check.setDate(check.getDate()-1);}
-   else if(d<dateKey(check))break;
-  }
- }
- document.getElementById("dash-workouts").textContent=count;
- document.getElementById("dash-streak").textContent=streak;
- document.getElementById("dash-exercises").textContent=exerciseCount;
- document.getElementById("stat-workouts").textContent=count;
- document.getElementById("stat-minutes").textContent=minutes;
- document.getElementById("stat-volume").textContent=sets;
- document.getElementById("today-label").textContent=new Date().toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const count=data.sessions.length;
+const sets=data.sessions.reduce((n,s)=>n+(s.exercises||[]).reduce((m,e)=>m+(Number(e.sets)||0),0),0);
+const minutes=data.sessions.reduce((n,s)=>n+(Number(s.minutes)||0),0);
+const exerciseCount=data.sessions.reduce((n,s)=>n+(s.exercises||[]).length,0);
+const days=[...new Set(data.sessions.map(s=>s.date))].sort().reverse();
+let streak=0;
+if(days.length){
+let check=new Date();
+check.setHours(0,0,0,0);
+if(days[0]!==dateKey(check))check.setDate(check.getDate()-1);
+for(const d of days){
+if(d===dateKey(check)){streak++;check.setDate(check.getDate()-1);}
+else if(d<dateKey(check))break;
 }
+}
+document.getElementById("dash-workouts").textContent=count;
+document.getElementById("dash-streak").textContent=streak;
+document.getElementById("dash-exercises").textContent=exerciseCount;
+document.getElementById("stat-workouts").textContent=count;
+document.getElementById("stat-minutes").textContent=minutes;
+document.getElementById("stat-volume").textContent=sets;
+document.getElementById("today-label").textContent=new Date().toLocaleDateString(undefined,{month:"short",day:"numeric"});
+
+document.getElementById("path-dashboard").innerHTML=Object.entries(PATHS).map(([id,path])=>{
+const p=getPathProgress(id);
+const pct=Math.round(p.completedMilestones.length/path.milestones.length*100);
+return`
+<button class="card path-card" onclick="openPath('${id}')">
+<h3>${path.icon} ${path.title}</h3>
+<p class="small">${path.subtitle}</p>
+<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+<div class="small muted">${pct}% milestones • ${p.sessions} sessions</div>
+</button>`;
+}).join("");
+}
+
+/* WORKOUT */
+
 function renderWorkout(){
- const list=document.getElementById("day-list");
- list.innerHTML=PROGRAM.map(day=>`
- <button class="pill day-btn ${selectedDay===day.id?"selected":""}" onclick="selectDay('${day.id}')">
- <strong>${day.name}</strong><br><span class="small muted">${day.focus}</span>
- </button>`).join("");
- const day=PROGRAM.find(d=>d.id===selectedDay);
- document.getElementById("workout-detail").innerHTML=`
- <div class="card">
-  <div class="tag">${day.name.toUpperCase()}</div><h2>${day.focus}</h2>
-  <p class="small">Warm up for 5–8 minutes before starting. Rest around 60–120 seconds between sets as needed.</p>
-  <div class="notice">Choose a variation that allows controlled reps. Stop if you feel sharp pain, dizziness or unusual discomfort.</div>
-  ${day.exercises.map((e,i)=>`
-   <div class="exercise">
-    <div class="exercise-top"><div><h3>${i+1}. ${e[0]}</h3><div class="small muted">${e[1]}</div></div><span class="tag">${e[2]} sets</span></div>
-    <p class="small">${e[4]}</p>
-    <div class="small muted">Target: ${e[3]} • Alternative: ${e[5]}</div>
-    <div class="field">
-     <label>Sets done</label><input type="number" min="0" max="10" id="sets-${i}" value="${e[2]}">
-     <label>Reps / time</label><input type="text" id="reps-${i}" value="${e[3]}" style="width:105px">
-     <label>Load (lb)</label><input type="number" min="0" step="0.5" id="load-${i}" value="0">
-    </div>
-   </div>`).join("")}
-  <div class="field"><label>Workout duration (minutes)</label><input type="number" id="workout-minutes" min="1" max="240" value="45"></div>
-  <button class="btn full" onclick="saveWorkout()">Complete and save workout</button>
- </div>`;
+const list=document.getElementById("day-list");
+list.innerHTML=PROGRAM.map(day=>`
+<button class="pill day-btn ${selectedDay===day.id?"selected":""}" onclick="selectDay('${day.id}')">
+<strong>${day.name}</strong><br><span class="small muted">${day.focus}</span>
+</button>`).join("");
+const day=PROGRAM.find(d=>d.id===selectedDay);
+document.getElementById("workout-detail").innerHTML=`
+<div class="card">
+<div class="tag">${day.name.toUpperCase()}</div><h2>${day.focus}</h2>
+<p class="small">Warm up for 5–8 minutes before starting. Rest around 60–120 seconds between sets as needed.</p>
+<div class="notice">Choose a variation that allows controlled reps. Stop if you feel sharp pain, dizziness or unusual discomfort.</div>
+${day.exercises.map((e,i)=>`
+<div class="exercise">
+<div class="exercise-top"><div><h3>${i+1}. ${e[0]}</h3><div class="small muted">${e[1]}</div></div><span class="tag">${e[2]} sets</span></div>
+<p class="small">${e[4]}</p>
+<div class="small muted">Target: ${e[3]} • Alternative: ${e[5]}</div>
+<div class="field">
+<label>Sets done</label><input type="number" min="0" max="10" id="sets-${i}" value="${e[2]}">
+<label>Reps / time</label><input type="text" id="reps-${i}" value="${e[3]}" style="width:105px">
+<label>Load (lb)</label><input type="number" min="0" step="0.5" id="load-${i}" value="0">
+</div>
+</div>`).join("")}
+<div class="field"><label>Workout duration (minutes)</label><input type="number" id="workout-minutes" min="1" max="240" value="45"></div>
+<button class="btn full" onclick="saveWorkout()">Complete and save workout</button>
+</div>`;
 }
+
 function selectDay(id){selectedDay=id;renderWorkout();}
+
 function saveWorkout(){
- const day=PROGRAM.find(d=>d.id===selectedDay);
- const exercises=day.exercises.map((e,i)=>({
-  name:e[0],
-  sets:Math.max(0,Math.min(10,Number(document.getElementById("sets-"+i).value)||0)),
-  reps:document.getElementById("reps-"+i).value.trim(),
-  load:Math.max(0,Number(document.getElementById("load-"+i).value)||0)
- })).filter(e=>e.sets>0);
- if(!exercises.length){notify("Log at least one completed set first.");return;}
- const minutes=Math.max(1,Math.min(240,Number(document.getElementById("workout-minutes").value)||45));
- data.sessions.push({id:Date.now(),date:dateKey(),day:day.name,minutes,exercises});
- exercises.forEach(e=>{
-  const key=e.name;
-  const previous=data.records[key];
-  if(!previous || e.load>previous.load || (e.load===previous.load && e.sets>previous.sets)){
-   data.records[key]={load:e.load,sets:e.sets,reps:e.reps,date:dateKey()};
-  }
- });
- saveData();notify("Workout saved. Great work!");
- renderWorkout();renderDashboard();
+const day=PROGRAM.find(d=>d.id===selectedDay);
+const exercises=day.exercises.map((e,i)=>({
+name:e[0],
+sets:Math.max(0,Math.min(10,Number(document.getElementById("sets-"+i).value)||0)),
+reps:document.getElementById("reps-"+i).value.trim(),
+load:Math.max(0,Number(document.getElementById("load-"+i).value)||0)
+})).filter(e=>e.sets>0);
+if(!exercises.length){notify("Log at least one completed set first.");return;}
+const minutes=Math.max(1,Math.min(240,Number(document.getElementById("workout-minutes").value)||45));
+data.sessions.push({id:Date.now(),date:dateKey(),day:day.name,minutes,exercises});
+exercises.forEach(e=>{
+const key=e.name;
+const previous=data.records[key];
+if(!previous||e.load>previous.load||(e.load===previous.load&&e.sets>previous.sets)){
+data.records[key]={load:e.load,sets:e.sets,reps:e.reps,date:dateKey()};
 }
+});
+saveData();
+notify("Workout saved. Great work!");
+renderWorkout();
+renderDashboard();
+}
+
+/* LIBRARY */
+
 function renderLibrary(){
- const q=(document.getElementById("exercise-search")?.value||"").toLowerCase();
- const items=LIBRARY.filter(e=>(e.name+" "+e.area+" "+e.guide).toLowerCase().includes(q));
- document.getElementById("library-list").innerHTML=items.length?items.map(e=>`
- <div class="card">
-  <h3>${e.name}</h3><span class="tag">${e.area}</span>
-  <p class="small">${e.guide}</p>
-  <p class="small"><strong>Starting target:</strong> ${e.sets} sets • ${e.reps}</p>
-  <p class="small"><strong>Alternative:</strong> ${e.alternative||"Choose an easier variation."}</p>
- </div>`).join(""):'<div class="empty">No matching exercises found.</div>';
+const q=(document.getElementById("exercise-search")?.value||"").toLowerCase();
+const items=LIBRARY.filter(e=>(e.name+" "+e.area+" "+e.guide).toLowerCase().includes(q));
+document.getElementById("library-list").innerHTML=items.length?items.map(e=>`
+<div class="card">
+<h3>${e.name}</h3><span class="tag">${e.area}</span>
+<p class="small">${e.guide}</p>
+<p class="small"><strong>Starting target:</strong> ${e.sets} sets • ${e.reps}</p>
+<p class="small"><strong>Alternative:</strong> ${e.alternative||"Choose an easier variation."}</p>
+</div>`).join(""):'<div class="empty">No matching exercises found.</div>';
 }
+
+/* MOBILITY */
+
 function routineHTML(items){
- return items.map(e=>`<div class="list-row"><div><strong>${e[0]}</strong><div class="small muted">${e[2]}</div></div><span class="small muted">${e[1]}</span></div>`).join("");
+return items.map(e=>`<div class="list-row"><div><strong>${e[0]}</strong><div class="small muted">${e[2]}</div></div><span class="small muted">${e[1]}</span></div>`).join("");
 }
+
 function renderRoutines(){
- document.getElementById("daily-routine").innerHTML=routineHTML(DAILY);
- document.getElementById("flex-routine").innerHTML=routineHTML(FLEX);
+document.getElementById("daily-routine").innerHTML=routineHTML(DAILY);
+document.getElementById("flex-routine").innerHTML=routineHTML(FLEX);
 }
+
 function completeRoutine(type){
- const today=dateKey();
- if(!data.routineDates[type].includes(today))data.routineDates[type].push(today);
- saveData();notify("Routine marked complete!");
+const today=dateKey();
+if(!data.routineDates[type].includes(today))data.routineDates[type].push(today);
+saveData();
+notify("Routine marked complete!");
 }
+
+/* PROGRESS */
+
 function renderProgress(){
- const total=data.sessions.length;
- const sets=data.sessions.reduce((n,s)=>n+s.exercises.reduce((m,e)=>m+e.sets,0),0);
- document.getElementById("progress-total").textContent=total;
- document.getElementById("progress-sets").textContent=sets;
- const history=[...data.sessions].reverse();
- document.getElementById("history-list").innerHTML=history.length?history.map(s=>`
- <div class="card">
-  <div class="list-row"><strong>${s.day}</strong><span class="small muted">${s.date}</span></div>
-  <p class="small">${s.minutes} minutes • ${s.exercises.length} exercises</p>
-  ${s.exercises.map(e=>`<div class="small muted">${e.name}: ${e.sets} sets × ${e.reps}${e.load?` • ${e.load} lb`:""}</div>`).join("")}
- </div>`).join(""):'<div class="empty">No workouts logged yet. Your first session starts your history.</div>';
- const records=Object.entries(data.records);
- document.getElementById("records-list").innerHTML=records.length?records.map(([name,r])=>`
- <div class="list-row"><div><strong>${name}</strong><div class="small muted">${r.date} • ${r.sets} sets • ${r.reps}</div></div><strong>${r.load} lb</strong></div>`).join(""):'<div class="empty">Your exercise records will appear here after training.</div>';
+const total=data.sessions.length;
+const sets=data.sessions.reduce((n,s)=>n+s.exercises.reduce((m,e)=>m+e.sets,0),0);
+document.getElementById("progress-total").textContent=total;
+document.getElementById("progress-sets").textContent=sets;
+
+document.getElementById("path-progress-list").innerHTML=Object.entries(PATHS).map(([id,path])=>{
+const p=getPathProgress(id);
+const pct=Math.round(p.completedMilestones.length/path.milestones.length*100);
+return`
+<div class="card">
+<h3>${path.icon} ${path.title}</h3>
+<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+<div class="small muted">${pct}% milestones • ${p.sessions} sessions • Level: ${p.level}</div>
+<button class="btn secondary full" style="margin-top:10px" onclick="openPath('${id}')">View development path</button>
+</div>`;
+}).join("");
+
+const history=[...data.sessions].reverse();
+document.getElementById("history-list").innerHTML=history.length?history.map(s=>`
+<div class="card">
+<div class="list-row"><strong>${s.day}</strong><span class="small muted">${s.date}</span></div>
+<p class="small">${s.minutes} minutes • ${s.exercises.length} exercises</p>
+${s.exercises.map(e=>`<div class="small muted">${e.name}: ${e.sets} sets × ${e.reps}${e.load?` • ${e.load} lb`:""}</div>`).join("")}
+</div>`).join(""):'<div class="empty">No workouts logged yet. Your first session starts your history.</div>';
+
+const records=Object.entries(data.records);
+document.getElementById("records-list").innerHTML=records.length?records.map(([name,r])=>`
+<div class="list-row"><div><strong>${name}</strong><div class="small muted">${r.date} • ${r.sets} sets • ${r.reps}</div></div><strong>${r.load} lb</strong></div>`).join(""):'<div class="empty">Your exercise records will appear here after training.</div>';
 }
+
+/* PROFILE AND BACKUP */
+
 function loadProfile(){
- document.getElementById("profile-name").value=data.profile.name||"";
- document.getElementById("profile-level").value=data.profile.level||"Beginner";
- document.getElementById("profile-duration").value=data.profile.duration||"45 minutes";
- document.getElementById("profile-pullup").value=data.profile.pullup||"0";
+document.getElementById("profile-name").value=data.profile.name||"";
+document.getElementById("profile-level").value=data.profile.level||"Beginner";
+document.getElementById("profile-duration").value=data.profile.duration||"45 minutes";
+document.getElementById("profile-pullup").value=data.profile.pullup||"0";
 }
+
 function saveProfile(){
- data.profile={
-  name:document.getElementById("profile-name").value.trim(),
-  level:document.getElementById("profile-level").value,
-  duration:document.getElementById("profile-duration").value,
-  pullup:document.getElementById("profile-pullup").value
- };
- saveData();notify("Profile saved!");
+data.profile={
+name:document.getElementById("profile-name").value.trim(),
+level:document.getElementById("profile-level").value,
+duration:document.getElementById("profile-duration").value,
+pullup:document.getElementById("profile-pullup").value
+};
+saveData();
+notify("Profile saved!");
 }
+
 function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="calisthenics-quest-backup.json";a.click();
- URL.revokeObjectURL(url);notify("Backup exported.");
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="calisthenics-quest-backup.json";
+a.click();
+URL.revokeObjectURL(url);
+notify("Backup exported.");
 }
+
 function importData(){
- const file=document.getElementById("import-file").files[0];
- if(!file){notify("Choose a backup file first.");return;}
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const incoming=JSON.parse(reader.result);
-   if(!incoming.profile||!Array.isArray(incoming.sessions))throw new Error("Invalid backup");
-   data={...defaultData(),...incoming};
-   saveData();notify("Backup restored.");go("dashboard");
-  }catch(e){notify("That backup file is not valid.");}
- };
- reader.readAsText(file);
+const file=document.getElementById("import-file").files[0];
+if(!file){notify("Choose a backup file first.");return;}
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const incoming=JSON.parse(reader.result);
+if(!incoming.profile||!Array.isArray(incoming.sessions))throw new Error("Invalid backup");
+data={
+...defaultData(),
+...incoming,
+profile:{...defaultData().profile,...incoming.profile},
+routineDates:{...defaultData().routineDates,...(incoming.routineDates||{})},
+pathProgress:incoming.pathProgress||{}
+};
+saveData();
+notify("Backup restored.");
+go("dashboard");
+}catch(e){
+notify("That backup file is not valid.");
 }
+};
+reader.readAsText(file);
+}
+
+/* INITIALIZE */
 
 renderDashboard();
 renderWorkout();
 renderLibrary();
 renderRoutines();
 loadProfile();
+
 </script>
 </body>
 </html>
