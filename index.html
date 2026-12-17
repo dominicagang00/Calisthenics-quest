@@ -110,15 +110,34 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <p>A balanced hybrid program using bodyweight and your kettlebells.</p>
     <button class="btn full" onclick="go('workout')">Open workout program</button>
   </div>
-  <div class="section-head"><h2>Development paths</h2></div>
-  <div class="grid">
-    <div class="card"><h3>💪 Strength</h3><p class="small">Build pushing, pulling and leg strength.</p></div>
-    <div class="card"><h3>🧘 Flexibility</h3><p class="small">Improve hamstrings, pancake and splits.</p></div>
-    <div class="card"><h3>🦵 Hip mobility</h3><p class="small">Build comfortable, controlled hip movement.</p></div>
-    <div class="card"><h3>🌀 Body control</h3><p class="small">Work toward L-sits, handstands and balance.</p></div>
-  </div>
-  <div class="notice">Your starting level is not a limitation. Choose a variation you can perform with control, then progress gradually.</div>
-</section>
+  <<div class="section-head"><h2>Development paths</h2></div>
+<div class="grid">
+  <button class="card path-card" onclick="openPath('strength')">
+    <h3>💪 Strength</h3>
+    <p class="small">Build pushing, pulling and leg strength.</p>
+  </button>
+  <button class="card path-card" onclick="openPath('flexibility')">
+    <h3>🧘 Flexibility</h3>
+    <p class="small">Improve hamstrings, pancake and splits.</p>
+  </button>
+  <button class="card path-card" onclick="openPath('hip')">
+    <h3>🦵 Hip Mobility</h3>
+    <p class="small">Build comfortable, controlled hip movement.</p>
+  </button>
+  <button class="card path-card" onclick="openPath('control')">
+    <h3>🌀 Body Control</h3>
+    <p class="small">Work toward L-sits, handstands and balance.</p>
+  </button>
+  <button class="card path-card" onclick="openPath('shoulder')">
+    <h3>🏋️ Shoulder Mobility</h3>
+    <p class="small">Improve shoulder range and control.</p>
+  </button>
+  <button class="card path-card" onclick="openPath('daily')">
+    <h3>🚶 Daily Movement</h3>
+    <p class="small">Build daily movement and recovery habits.</p>
+  </button>
+</div>
+<div class="notice">Your starting level is not a limitation. Choose a variation you can perform with control, then progress gradually.</div>
 
 <section class="page" id="workout">
   <div class="kicker">Training center</div>
